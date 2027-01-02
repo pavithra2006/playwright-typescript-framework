@@ -14,6 +14,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   timeout : 30*1000, //30sec
   testDir: './tests',
+  testMatch:'**/*.spec.ts',
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
@@ -22,7 +23,7 @@ export default defineConfig({
     ['dot'], //minimal console output
   ['html',{open:'never',output:'reports'}],
   ['json',{output:'reports/results.json'}], ['junit',{output:'reports/results.xml'}],
-      ['.utils/CustomReporters.ts'],
+      ['./utils/CustomReporters.ts'],
       ['allure-playwright',{output:'allure-results'}]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -35,7 +36,7 @@ export default defineConfig({
     ignoreHTTPSErrors:true, //ignore ssl errors
     permissions:['geolocation']
   },
-  grep:/@master/,
+  // grep:/@master/,
 
   projects: [
     {
